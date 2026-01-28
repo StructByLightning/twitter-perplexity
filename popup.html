@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #15202b;
+      color: #e7e9ea;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0 0 12px 0;
+      color: #1d9bf0;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #8b98a5;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #1e2732;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-label {
+      font-size: 14px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #38444d;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #e7e9ea;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background-color: #1d9bf0;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+    }
+
+    .legend {
+      padding: 12px;
+      background: #1e2732;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .legend-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e7e9ea;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .legend-badge {
+      width: 24px;
+      height: 16px;
+      border-radius: 4px;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .badge-low {
+      background: #00ba7c;
+    }
+
+    .badge-medium {
+      background: #f7b928;
+    }
+
+    .badge-high {
+      background: #f4212e;
+    }
+
+  </style>
+</head>
+
+<body>
+  <h1>🎯 Tweet Perplexity</h1>
+  <p class="description">
+    Analyzes tweets and displays a perplexity score badge. Lower scores suggest more predictable/formulaic text, higher scores indicate more unique/surprising language.
+  </p>
+
+  <div class="toggle-container">
+    <span class="toggle-label">Enable badges</span>
+    <label class="toggle">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="legend">
+    <div class="legend-title">Score Guide</div>
+    <div class="legend-item">
+      <span class="legend-badge badge-low">20</span>
+      <span>Low (0-40): Predictable text</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-badge badge-medium">60</span>
+      <span>Medium (41-70): Normal variety</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-badge badge-high">90</span>
+      <span>High (71-100): Unusual/creative</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
