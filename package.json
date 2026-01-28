@@ -1,0 +1,25 @@
+{
+  "name": "perplexity",
+  "version": "1.0.0",
+  "description": "A Chrome extension that adds **real** perplexity score badges to tweets on Twitter/X, using a local LLM (SmolLM2-135M) via transformers.js.",
+  "main": "background.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "StructByLightning",
+  "license": "ISC",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  },
+  "directories": {
+    "lib": "lib"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^13.0.1",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
